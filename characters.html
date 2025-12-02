@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Characters - One Piece Crew Clash</title>
+    <link rel="stylesheet" href="styles-onepiece.css">
+    <style>
+        .characters-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .characters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 20px;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .btn-add-character {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-add-character:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .character-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .character-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border-color: #FFA500;
+        }
+
+        .character-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .character-info {
+            text-align: center;
+        }
+
+        .character-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .character-power {
+            font-size: 1.1em;
+            color: #FFA500;
+            margin-bottom: 15px;
+        }
+
+        .character-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 3px solid #FFD700;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-close:hover {
+            color: #FFD700;
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #FFA500;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .btn-save, .btn-cancel {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #757575, #616161);
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(117, 117, 117, 0.4);
+        }
+
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #FFA500;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .characters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>⚔️ ONE PIECE CREW CLASH ⚔️</h1>
+        </header>
+
+        <!-- Navigation Bar -->
+        <nav class="nav-bar">
+            <a href="index.html">Play</a>
+            <a href="instructions.html">Instructions</a>
+            <a href="characters.html" class="active">Characters</a>
+            <a href="media.html">Media</a>
+            <a href="credits.html">Credits</a>
+        </nav>
+
+        <div class="characters-container">
+            <h2 style="text-align: center; color: #FFD700; margin-bottom: 30px;">🎭 Character Management</h2>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-characters">0</div>
+                    <div class="stat-label">Total Characters</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="avg-power">0</div>
+                    <div class="stat-label">Average Power</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="strongest-character">-</div>
+                    <div class="stat-label">Strongest</div>
+                </div>
+            </div>
+
+            <!-- Header with Search and Add Button -->
+            <div class="characters-header">
+                <div class="search-filter">
+                    <input type="text" id="search-input" class="search-input" placeholder="🔍 Search characters...">
+                    <select id="sort-select" class="filter-select">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="power-desc">Power (High-Low)</option>
+                        <option value="power-asc">Power (Low-High)</option>
+                    </select>
+                </div>
+                <button class="btn-add-character" onclick="window.openAddModal()">➕ Add Character</button>
+            </div>
+
+            <!-- Characters Grid -->
+            <div id="characters-grid" class="characters-grid">
+                <!-- Characters will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="character-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Add Character</h2>
+                <button class="btn-close" onclick="window.closeModal()">&times;</button>
+            </div>
+            <form id="character-form" onsubmit="window.saveCharacter(event); return false;">
+                <div class="form-group">
+                    <label class="form-label">Character Name *</label>
+                    <input type="text" id="char-name" class="form-input" placeholder="e.g., Monkey D. Luffy" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Power Level * (1-100)</label>
+                    <input type="number" id="char-power" class="form-input" min="1" max="100" placeholder="e.g., 95" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Image</label>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <button type="button" class="btn-edit" onclick="document.getElementById('image-file-input').click()" style="flex: 1;">
+                            📁 Upload Image
+                        </button>
+                        <button type="button" class="btn-edit" onclick="window.toggleUrlInput()" style="flex: 1;">
+                            🔗 Use URL
+                        </button>
+                    </div>
+                    <input type="file" id="image-file-input" accept="image/*" style="display: none;" onchange="window.handleImageUpload(event)">
+                    <input type="url" id="char-image" class="form-input" placeholder="https://example.com/image.jpg" style="display: none;">
+                    <div id="image-preview" style="margin-top: 10px; text-align: center; display: none;">
+                        <img id="preview-img" style="max-width: 200px; max-height: 200px; border-radius: 10px; border: 2px solid #FFD700;">
+                        <button type="button" onclick="window.clearImage()" style="display: block; margin: 10px auto; padding: 5px 15px; background: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer;">✖ Remove</button>
+                    </div>
+                    <small style="color: #999;">Upload an image or use a URL. Leave empty for auto-generated avatar.</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="window.closeModal()">Cancel</button>
+                    <button type="submit" class="btn-save">💾 Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="characters.js"></script>
+    <script>
+        // Store characters in localStorage
+        let characters = [];
+        
+        // Initialize characters
+        if (typeof onePieceCharacters !== 'undefined' && onePieceCharacters.length > 0) {
+            characters = [...onePieceCharacters];
+            console.log('Loaded', characters.length, 'characters from characters.js');
+        } else {
+            console.error('onePieceCharacters not found or empty!');
+            // Fallback: create empty array
+            characters = [];
+        }
+        
+        // Load custom characters from localStorage
+        function loadCharacters() {
+            const saved = localStorage.getItem('customCharacters');
+            if (saved) {
+                try {
+                    characters = JSON.parse(saved);
+                    console.log('Loaded', characters.length, 'characters from localStorage');
+                } catch (e) {
+                    console.error('Error loading from localStorage:', e);
+                    // Use default characters if localStorage is corrupted
+                    if (typeof onePieceCharacters !== 'undefined') {
+                        characters = [...onePieceCharacters];
+                    }
+                }
+            } else {
+                // First time loading - save original characters to localStorage
+                // This allows edits to original characters to persist
+                console.log('First load - saving', characters.length, 'original characters to localStorage');
+                saveToStorage();
+            }
+            renderCharacters();
+            updateStats();
+        }
+
+        // Save characters to localStorage
+        function saveToStorage() {
+            localStorage.setItem('customCharacters', JSON.stringify(characters));
+        }
+
+        // Render characters
+        function renderCharacters() {
+            const grid = document.getElementById('characters-grid');
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const sortBy = document.getElementById('sort-select').value;
+
+            // Filter characters
+            let filtered = characters.filter(char => 
+                char.name.toLowerCase().includes(searchTerm)
+            );
+
+            // Sort characters
+            filtered.sort((a, b) => {
+                switch(sortBy) {
+                    case 'name-asc':
+                        return a.name.localeCompare(b.name);
+                    case 'name-desc':
+                        return b.name.localeCompare(a.name);
+                    case 'power-desc':
+                        return b.power - a.power;
+                    case 'power-asc':
+                        return a.power - b.power;
+                    default:
+                        return 0;
+                }
+            });
+
+            grid.innerHTML = filtered.map((char) => {
+                // Find the original index in the full characters array
+                const originalIndex = characters.findIndex(c => c.name === char.name && c.power === char.power);
+                return `
+                    <div class="character-item">
+                        <img src="${char.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(char.name)}&background=random&size=200&bold=true`}" 
+                             alt="${char.name}"
+                             onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(char.name)}&background=random&size=200&bold=true'">
+                        <div class="character-info">
+                            <div class="character-name">${char.name}</div>
+                            <div class="character-power">⚡ Power: ${char.power}</div>
+                            <div class="character-actions">
+                                <button class="btn-edit" onclick="window.editCharacter(${originalIndex})">✏️ Edit</button>
+                                <button class="btn-delete" onclick="window.deleteCharacter(${originalIndex})">🗑️ Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = characters.length;
+            const avgPower = total > 0 ? Math.round(characters.reduce((sum, char) => sum + char.power, 0) / total) : 0;
+            const strongest = total > 0 ? characters.reduce((max, char) => char.power > max.power ? char : max, characters[0]) : null;
+
+            document.getElementById('total-characters').textContent = total;
+            document.getElementById('avg-power').textContent = avgPower;
+            document.getElementById('strongest-character').textContent = strongest ? strongest.name : '-';
+        }
+
+        // Open add modal
+        window.openAddModal = function() {
+            document.getElementById('modal-title').textContent = 'Add New Character';
+            document.getElementById('character-form').reset();
+            document.getElementById('character-form').dataset.editIndex = '';
+            clearImage();
+            document.getElementById('character-modal').classList.add('active');
+        };
+
+        // Open edit modal
+        window.editCharacter = function(index) {
+            const char = characters[index];
+            document.getElementById('modal-title').textContent = 'Edit Character';
+            document.getElementById('char-name').value = char.name;
+            document.getElementById('char-power').value = char.power;
+            document.getElementById('char-image').value = char.image || '';
+            document.getElementById('character-form').dataset.editIndex = index;
+            
+            // Show current image if exists
+            if (char.image) {
+                document.getElementById('preview-img').src = char.image;
+                document.getElementById('image-preview').style.display = 'block';
+            } else {
+                clearImage();
+            }
+            
+            document.getElementById('character-modal').classList.add('active');
+        };
+
+        // Close modal
+        window.closeModal = function() {
+            document.getElementById('character-modal').classList.remove('active');
+            clearImage();
+        };
+        
+        // Toggle URL input
+        window.toggleUrlInput = function() {
+            const urlInput = document.getElementById('char-image');
+            if (urlInput.style.display === 'none') {
+                urlInput.style.display = 'block';
+                clearImage();
+            } else {
+                urlInput.style.display = 'none';
+            }
+        };
+        
+        // Handle image upload
+        window.handleImageUpload = function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageData = e.target.result;
+                    document.getElementById('char-image').value = imageData;
+                    document.getElementById('preview-img').src = imageData;
+                    document.getElementById('image-preview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+        
+        // Clear image
+        window.clearImage = function() {
+            document.getElementById('image-file-input').value = '';
+            document.getElementById('char-image').value = '';
+            document.getElementById('char-image').style.display = 'none';
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('preview-img').src = '';
+        };
+
+        // Save character
+        window.saveCharacter = function(event) {
+            console.log('Save button clicked!');
+            event.preventDefault();
+            
+            const name = document.getElementById('char-name').value.trim();
+            const power = parseInt(document.getElementById('char-power').value);
+            const imageInput = document.getElementById('char-image').value.trim();
+            const editIndex = document.getElementById('character-form').dataset.editIndex;
+
+            console.log('Saving character:', name, power, 'Edit index:', editIndex);
+
+            // Determine image value
+            let image = imageInput || null;
+            
+            // If editing and no new image provided, keep the existing image
+            if (editIndex !== '' && !imageInput) {
+                const existingChar = characters[parseInt(editIndex)];
+                image = existingChar.image || null;
+                console.log('Preserving existing image:', image);
+            }
+
+            const character = {
+                name: name,
+                power: power,
+                image: image
+            };
+
+            if (editIndex !== '') {
+                // Edit existing
+                console.log('Editing character at index', editIndex);
+                characters[parseInt(editIndex)] = character;
+            } else {
+                // Add new
+                console.log('Adding new character');
+                characters.push(character);
+            }
+
+            console.log('Saving to storage...');
+            saveToStorage();
+            console.log('Rendering characters...');
+            renderCharacters();
+            console.log('Updating stats...');
+            updateStats();
+            console.log('Closing modal...');
+            window.closeModal();
+            console.log('Save complete!');
+        };
+
+        // Delete character
+        window.deleteCharacter = function(index) {
+            const char = characters[index];
+            if (confirm(`Are you sure you want to delete ${char.name}?`)) {
+                characters.splice(index, 1);
+                saveToStorage();
+                renderCharacters();
+                updateStats();
+            }
+        };
+
+        // Search and sort event listeners
+        document.getElementById('search-input').addEventListener('input', renderCharacters);
+        document.getElementById('sort-select').addEventListener('change', renderCharacters);
+
+        // Close modal on outside click
+        document.getElementById('character-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        loadCharacters();
+    </script>
+</body>
+</html>

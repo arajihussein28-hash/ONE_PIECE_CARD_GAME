@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions - One Piece Crew Clash</title>
+    <link rel="stylesheet" href="styles-onepiece.css">
+    <style>
+        .instructions-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .nav-bar {
+            background: linear-gradient(135deg, #FF6347, #FF4500);
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-bar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+        }
+        
+        .section h2 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+        
+        .section h3 {
+            color: #FF6347;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .role-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #FFD700;
+        }
+        
+        .role-card h4 {
+            color: #FFD700;
+            margin-bottom: 8px;
+        }
+        
+        ul {
+            margin-left: 20px;
+        }
+        
+        ul li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .example-box {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #FFD700;
+        }
+        
+        .keyboard-key {
+            display: inline-block;
+            background: #333;
+            color: #FFD700;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            border: 2px solid #FFD700;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions-container">
+        <header>
+            <h1 style="text-align: center; color: #FFD700; font-size: 3em; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                ⚔️ ONE PIECE CREW CLASH ⚔️
+            </h1>
+            <p style="text-align: center; font-size: 1.2em; color: #FF6347;">Instructions & Game Rules</p>
+        </header>
+
+        <nav class="nav-bar">
+            <a href="index.html">Play</a>
+            <a href="instructions.html">Instructions</a>
+            <a href="characters.html">Characters</a>
+            <a href="media.html">Media</a>
+            <a href="credits.html">Credits</a>
+        </nav>
+
+        <div class="section">
+            <h2>🎮 Concept & Genre</h2>
+            <p><strong>One Piece Crew Clash</strong> is a <strong>2D strategy card battle game</strong> built entirely with <strong>HTML5 Canvas and JavaScript</strong>.</p>
+            <p>Each player builds a pirate crew made up of characters randomly drawn from the <em>One Piece</em> universe. Every character has a <strong>power level from 0 to 150</strong>, where 150 represents a very strong character and 0 is extremely weak.</p>
+            <p>The goal is to assemble the most balanced and powerful crew to win head-to-head matchups against the opponent's team.</p>
+        </div>
+
+        <div class="section">
+            <h2>📋 Gameplay Overview</h2>
+            <ul>
+                <li>Both Player 1 and Player 2 receive <strong>random One Piece characters</strong> from a shared character pool.</li>
+                <li>Each character has a unique power level (0 – 150).</li>
+                <li>Players must assign their characters strategically to crew positions:</li>
+            </ul>
+            
+            <div class="role-card">
+                <h4>👑 Captain</h4>
+                <p>The leader of the crew with the highest power multiplier (1.5x)</p>
+            </div>
+            
+            <div class="role-card">
+                <h4>⭐ Vice Captain</h4>
+                <p>Second-in-command with strong power multiplier (1.3x)</p>
+            </div>
+            
+            <div class="role-card">
+                <h4>🛡️ Tank</h4>
+                <p>The defensive powerhouse (1.2x multiplier)</p>
+            </div>
+            
+            <div class="role-card">
+                <h4>🗡️ Assassin</h4>
+                <p>High damage dealer (1.2x multiplier)</p>
+            </div>
+            
+            <div class="role-card">
+                <h4>💚 Support 1</h4>
+                <p>Crew support member (1.0x multiplier)</p>
+            </div>
+            
+            <div class="role-card">
+                <h4>💚 Support 2</h4>
+                <p>Additional crew support (1.0x multiplier)</p>
+            </div>
+            
+            <div class="role-card">
+                <h4>💀 Traitor</h4>
+                <p>The wildcard - can help or hinder your crew</p>
+            </div>
+            
+            <ul style="margin-top: 20px;">
+                <li>Once all slots are filled, the game automatically compares each matching role between the two players (e.g., Captain vs Captain, Support 1 vs Support 1, etc.).</li>
+                <li>The player whose character has the higher power in each role wins that round.</li>
+                <li>The team that wins the most positions wins the battle.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>⚡ Special Mechanics</h2>
+            
+            <h3>Character Swaps</h3>
+            <p>Each player is allowed <strong>ONE swap</strong> during setup.</p>
+            <ul>
+                <li>Type the name of a character you wish to swap in, replacing your current card.</li>
+                <li>After using your swap, the swap input will disappear with an animation and sound effect.</li>
+                <li>Use your swap wisely - you only get one chance!</li>
+            </ul>
+            
+            <h3>Battle Flow</h3>
+            <ul>
+                <li>Once the crew is locked in, battles begin automatically.</li>
+                <li>The game displays match results role by role and announces the winning team.</li>
+            </ul>
+            
+            <div class="example-box">
+                <h3>📝 Example Battle</h3>
+                <ul>
+                    <li><strong>Player 1 Captain (145)</strong> defeats <strong>Player 2 Captain (100)</strong></li>
+                    <li><strong>Player 2 Vice Captain (140)</strong> defeats <strong>Player 1 Vice Captain (120)</strong></li>
+                    <li><strong>Support 1</strong>: Player 1 wins; <strong>Support 2</strong> and <strong>Traitor</strong>: Player 2 wins</li>
+                    <li>→ Overall winner: <strong>Player 2</strong>, based on total role victories.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⌨️ Keyboard Controls</h2>
+            <ul>
+                <li><span class="keyboard-key">Arrow Keys</span> → Navigate between empty crew slots (highlighted in gold)</li>
+                <li><span class="keyboard-key">Enter</span> → Place character in selected slot</li>
+                <li><span class="keyboard-key">R</span> → Restart the game instantly</li>
+                <li><span class="keyboard-key">Type Name</span> → Swap current character (1 use only)</li>
+            </ul>
+            <p style="margin-top: 15px; color: #FFD700;">
+                💡 <strong>Tip:</strong> Use arrow keys to quickly navigate and Enter to place. The selected slot will glow with a golden pulse!
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>🎨 UI Elements</h2>
+            <ul>
+                <li><strong>Lives Counter</strong>: Shows remaining lives (3)</li>
+                <li><strong>Swap Counter</strong>: Displays swaps remaining (1 per player)</li>
+                <li><strong>Restart Button</strong>: Quick restart option (or press R)</li>
+                <li><strong>Swap Input Box</strong>: Disappears with animation after use</li>
+                <li><strong>Golden Glow</strong>: Highlights selected slot when using arrow keys</li>
+                <li><strong>"Game Over" Message</strong>: Announces the winner with celebration effects</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🌊 Environment Change</h2>
+            <p>The background shifts from <strong>Sunny Deck</strong> to <strong>Stormy Battlefield</strong> mid-game, adding visual drama to the battle!</p>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Core Features</h2>
+            <ul>
+                <li>✅ <strong>HTML5 Canvas + JavaScript</strong> game engine</li>
+                <li>✅ <strong>Randomized character generation</strong> (each game is unique)</li>
+                <li>✅ <strong>Keyboard controls</strong> for navigation and selection</li>
+                <li>✅ <strong>Strategic crew building</strong> with role-based multipliers</li>
+                <li>✅ <strong>Swap system</strong> for tactical adjustments</li>
+                <li>✅ <strong>Automatic battle resolution</strong></li>
+                <li>✅ <strong>Victory celebration</strong> with confetti and sound</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="index.html" style="display: inline-block; background: linear-gradient(135deg, #FFD700, #FF6347); color: #000; padding: 15px 40px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 1.2em; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);">
+                🎮 Start Playing Now!
+            </a>
+        </div>
+    </div>
+</body>
+</html>
